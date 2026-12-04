@@ -57,7 +57,7 @@ function prepare(mutant) {
   if (mutant) {
     const [file, name, edits] = mutant;
     const path = join(dir, 'src', `${file}.mjs`);
-    let src = readFileSync(path, 'utf8');
+    let src = readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
     for (const [find, repl] of edits) {
       const count = src.split(find).length - 1;
       if (count !== 1) throw new Error(`anchor for "${name}" matched ${count} times: ${find}`);
