@@ -1,0 +1,40 @@
+{
+  "name": "mergetree-queue",
+  "version": "0.1.0",
+  "description": "Read-only Git merge-conflict matrix planner, O(changed) landing attestor and canonical-JSON SHA-256 compare-and-swap store, built on Git 2.40+ plumbing. Zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mateo Cafferata",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mergetree-queue": "src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./isolated-store": "./src/isolated-store.mjs",
+    "./merge-matrix": "./src/merge-matrix.mjs",
+    "./landing-attestor": "./src/landing-attestor.mjs",
+    "./casref": "./src/casref.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "FAILURE_MODES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/mergetree.test.mjs",
+    "mutation-test": "node tests/mutation-test.mjs"
+  },
+  "keywords": [
+    "git",
+    "merge-tree",
+    "merge-queue",
+    "conflict-matrix",
+    "attestation",
+    "content-addressed",
+    "compare-and-swap"
+  ]
+}
